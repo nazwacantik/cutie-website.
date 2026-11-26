@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitty Wonderland 🎀</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe0ef,#fce7ff,#e5e1ff);
+  color: #b34f82;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 25px 15px;
+}
+
+h1 {
+  font-size: 34px;
+  color: #e46ca3;
+  text-shadow: 2px 3px white;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #b56b99;
+}
+
+.cat {
+  font-size: 100px;
+  margin: 20px;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+}
+
+.card {
+  background: #ffffffc9;
+  width: 90%;
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #d78bb555;
+}
+
+button {
+  border: none;
+  background: #f48ab7;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 25px;
+  margin: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #dc6498;
+}
+
+.message {
+  margin: 20px 0;
+  min-height: 40px;
+  font-size: 17px;
+}
+
+section {
+  padding: 25px 10px;
+}
+
+.game-area {
+  height: 220px;
+  background: #fff8fc;
+  border: 3px dashed #f5a4ca;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  from {top: -40px;}
+  to {top: 230px;}
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp 3s linear forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 30px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎀 Kitty Wonderland 🎀</h1>
+  <p class="subtitle">Welcome to my little happy place!</p>
+</header>
+
+<div class="cat" onclick="catHello()">🐱</div>
+
+<div class="card">
+  <h2>Haiii kamu! 💗</h2>
+  <p class="message" id="message">
+    Semoga harimu selalu dipenuhi kebahagiaan!
+  </p>
+
+  <button onclick="newMessage()">Pesan untukmu 💌</button>
+  <button onclick="catHello()">Sapa Kitty 🐾</button>
+</div>
+
+<section>
+  <h2>🌷 Little Love Corner 🌷</h2>
+  <div class="card">
+    <p>Ingat tiga hal ini, ya!</p>
+    <p>🍓 Kamu berharga.</p>
+    <p>🧸 Kamu hebat.</p>
+    <p>💗 Kamu pantas bahagia.</p>
+    <button onclick="magic()">Klik untuk kejutan ✨</button>
+  </div>
+</section>
+
+<section>
+  <h2>🎮 Catch the Hearts!</h2>
+  <p>Klik hati yang muncul untuk mendapatkan poin!</p>
+  <h3>Score: <span id="score">0</span></h3>
+
+  <div class="game-area" id="game"></div>
+
+  <button onclick="startGame()">Mulai bermain! 💗</button>
+</section>
+
+<section>
+  <h2>🎵 Music Corner</h2>
+  <div class="card">
+    <p>Putar musik favoritmu sambil bermain!</p>
+    <button onclick="toggleMusic()" id="musicButton">
+      ▶ Play Music
+    </button>
+    <p style="font-size:12px;margin-top:10px">
+      Musik menggunakan nada ceria buatan sendiri.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with lots of love ♡ <br>
+  Kitty Wonderland © 2026
+</footer>
+
+<script>
+const messages = [
+  "Kamu seperti stroberi, manis sekali! 🍓",
+  "Jangan lupa bahagia hari ini! 💗",
+  "Semangat terus ya, little sunshine! ☀️",
+  "Kirim satu juta peluk virtual! 🧸",
+  "Hari ini adalah hari yang indah! 🌷",
+  "Jangan lupa istirahat dan tersenyum! 🐱"
+];
+
+function newMessage() {
+  const random = Math.floor(Math.random()*messages.length);
+  document.getElementById("message").innerText =
+    messages[random];
+}
+
+function catHello() {
+  document.getElementById("message").innerText =
+    "MEOWWW! Kitty sayang kamu! 🐱💕";
+  hearts();
+}
+
+function hearts() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*90 + "vw";
+  heart.style.bottom = "0";
+  heart.style.fontSize = "30px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+}
+
+function magic() {
+  for(let i=0;i<20;i++) {
+    setTimeout(hearts,i*100);
+  }
+  document.getElementById("message").innerText =
+    "✨ Surprise! Kamu mendapatkan banyak cinta! ✨";
+}
+
+let score = 0;
+let gameInterval;
+
+function startGame() {
+  clearInterval(gameInterval);
+  score = 0;
+  document.getElementById("score").innerText = score;
+
+  const game = document.getElementById("game");
+  game.innerHTML = "";
+
+  gameInterval = setInterval(()=>{
+    const heart = document.createElement("span");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*85 + "%";
+
+    heart.onclick = function() {
+      score++;
+      document.getElementById("score").innerText = score;
+      heart.remove();
+    };
+
+    game.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  },700);
+
+  setTimeout(()=>{
+    clearInterval(gameInterval);
+    alert("Waktu habis! Score kamu: "+score+" 💗");
+  },20000);
+}
+
+// Musik ceria buatan sendiri menggunakan Web Audio API
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const notes = [
+  523,659,784,659,
+  587,698,880,698,
+  523,659,784,1046
+];
+
+function playNote(freq) {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.08,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,audioContext.currentTime+0.35
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime+0.35);
+}
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if(!musicPlaying) {
+    audioContext = new (window.AudioContext ||
+      window.webkitAudioContext)();
+
+    audioContext.resume();
+
+    musicTimer = setInterval(()=>{
+      playNote(notes[noteIndex]);
+      noteIndex = (noteIndex+1)%notes.length;
+    },400);
+
+    musicPlaying = true;
+    button.innerText = "⏸ Stop Music";
+  } else {
+    clearInterval(musicTimer);
+    audioContext.close();
+    musicPlaying = false;
+    button.innerText = "▶ Play Music";
+  }
+}
+</script>
+
+</body>
+</html>
